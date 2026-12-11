@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAgent — Zero-Trust Sign In</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <h1>SecureAgent</h1>
+    <p class="subtitle">Zero-Trust Academic Services Portal</p>
+
+    <form id="login-form">
+      <label for="user-id">University ID</label>
+      <input id="user-id" type="text" placeholder="e.g. ETS1152/15 or SEC001" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Minimum 12 characters" required />
+
+      <div id="mfa-box" hidden>
+        <label for="mfa-code">MFA TOTP / Backup Code</label>
+        <input id="mfa-code" type="text" placeholder="6-digit code or backup code" />
+      </div>
+
+      <div id="login-error" class="alert-box error" hidden></div>
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+
+    <p class="auth-links">New user? <a href="/register.html">Register with CAPTCHA &amp; Verification</a></p>
+    <p class="hint">
+      Demo accounts:<br />
+      Student: <code>ETS1152/15</code> / <code>StudentPass#2026</code><br />
+      Faculty: <code>FAC001</code> / <code>FacultyPass#2026</code><br />
+      Security Admin: <code>SEC001</code> / <code>SecAdminPass#2026</code>
+    </p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

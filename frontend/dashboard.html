@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAgent — Security &amp; Services Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <strong>SecureAgent</strong>
+      <span class="topbar-sub">Zero-Trust Security Edition</span>
+    </div>
+    <div class="user-bar">
+      <span id="user-badge"></span>
+      <button id="logout-btn" class="btn-secondary">Sign Out (Revoke Token)</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="panel">
+      <h2>Academic Services (RBAC &amp; Data Classification)</h2>
+      <div id="services-list"></div>
+
+      <h3>Submit Service Request</h3>
+      <form id="request-form">
+        <label for="service-select">Service</label>
+        <select id="service-select" required></select>
+        <label for="request-notes">Justification (XSS-sanitized)</label>
+        <textarea id="request-notes" rows="2" placeholder="Reason for request"></textarea>
+        <div id="request-feedback" class="alert-box" hidden></div>
+        <button type="submit" class="btn-primary">Submit Request</button>
+      </form>
+
+      <h3>Your Submitted Requests</h3>
+      <ul id="requests-list" class="clean-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>MFA &amp; Role Change (Separation of Duties)</h2>
+      <div class="subcard">
+        <p><strong>MFA Status:</strong> <span id="mfa-status">Checking...</span></p>
+        <button id="mfa-enroll-btn" class="btn-secondary">Enroll / Rotate TOTP MFA</button>
+        <div id="mfa-enroll-box" hidden>
+          <p class="small">Secret: <code id="mfa-secret"></code> | Current Demo TOTP: <code id="mfa-demo-code"></code></p>
+          <p class="small">Backup codes: <code id="mfa-backups"></code></p>
+          <input id="mfa-verify-input" type="text" placeholder="Enter 6-digit TOTP to activate" />
+          <button id="mfa-enable-btn" class="btn-primary">Verify &amp; Enable MFA</button>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <h3>Request Role Change</h3>
+        <form id="role-request-form">
+          <label for="role-select">Target Role</label>
+          <select id="role-select">
+            <option value="advisor">advisor</option>
+            <option value="faculty">faculty</option>
+            <option value="security_admin">security_admin</option>
+          </select>
+          <input id="role-reason" type="text" placeholder="Justification" required />
+          <button type="submit" class="btn-secondary">Request Role Change</button>
+        </form>
+        <div id="role-feedback" class="alert-box" hidden></div>
+        <ul id="role-requests-list" class="clean-list"></ul>
+      </div>
+    </section>
+
+    <section id="security-admin-panel" class="panel full-width" hidden>
+      <h2>Security Operations Console (security_admin only)</h2>
+      <div class="admin-grid">
+        <div class="subcard">
+          <h3>Tamper-Evident Audit Log &amp; Integrity</h3>
+          <button id="verify-chain-btn" class="btn-primary">Verify SHA-256 Hash Chain</button>
+          <div id="chain-status" class="alert-box" hidden></div>
+          <ul id="audit-list" class="clean-list"></ul>
+        </div>
+
+        <div class="subcard">
+          <h3>Security Alerts</h3>
+          <ul id="alerts-list" class="clean-list"></ul>
+
+          <h3>Encrypted Backups (3-2-1 + SHA-256)</h3>
+          <button id="backup-create-btn" class="btn-primary">Create Encrypted Backup</button>
+          <div id="backup-feedback" class="alert-box" hidden></div>
+          <ul id="backups-list" class="clean-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

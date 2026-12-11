@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAgent — Secure Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <h1>Create Account</h1>
+    <p class="subtitle">Least-privilege registration with password policy &amp; CAPTCHA</p>
+
+    <form id="register-form">
+      <label for="reg-id">University ID</label>
+      <input id="reg-id" type="text" placeholder="e.g. ETS1234/15" required />
+
+      <label for="reg-name">Full Name</label>
+      <input id="reg-name" type="text" placeholder="Your full name" required />
+
+      <label for="reg-email">University Email</label>
+      <input id="reg-email" type="email" placeholder="name@aastu.edu.et" required />
+
+      <label for="reg-password">Strong Password (12+ chars, upper, lower, digit, symbol)</label>
+      <input id="reg-password" type="password" required />
+
+      <label id="captcha-label" for="captcha-answer">Loading CAPTCHA...</label>
+      <input id="captcha-answer" type="text" placeholder="Enter CAPTCHA answer" required />
+
+      <div id="reg-feedback" class="alert-box" hidden></div>
+      <button type="submit" class="btn-primary">Register</button>
+    </form>
+
+    <form id="verify-form" hidden>
+      <label for="verify-token">Verification Token</label>
+      <input id="verify-token" type="text" required />
+      <button type="submit" class="btn-primary">Verify Email &amp; Activate</button>
+    </form>
+
+    <p class="auth-links"><a href="/login.html">Back to Sign In</a></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
